@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyen Duc Long | Solution Architect</title>
+  <meta name="description" content="Professional portfolio of Nguyen Duc Long — Solution Architect with 11+ years of experience in banking, fintech, and enterprise digital transformation.">
+  <meta property="og:title" content="Nguyen Duc Long | Solution Architect">
+  <meta property="og:description" content="Solution Architect with 11+ years of experience in banking, fintech, and enterprise digital transformation.">
+  <meta property="og:image" content="profileLong.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-card: #1a1a1a;
+      --bg-card-hover: #222222;
+      --accent: #00b4d8;
+      --accent-dim: rgba(0, 180, 216, 0.12);
+      --accent-glow: rgba(0, 180, 216, 0.3);
+      --text-primary: #e0e0e0;
+      --text-secondary: #a0a0a0;
+      --text-heading: #ffffff;
+      --border: #2a2a2a;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --section-padding: clamp(60px, 10vh, 120px) clamp(20px, 5vw, 80px);
+      --card-radius: 12px;
+      --nav-height: 70px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 80px);
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      z-index: 1000;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      border-bottom-color: var(--border);
+      background: rgba(10, 10, 10, 0.95);
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-heading);
+      opacity: 1;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-toggle.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+        z-index: 1001;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 260px;
+        height: 100vh;
+        flex-direction: column;
+        background: var(--bg-secondary);
+        padding: 100px 40px 40px;
+        gap: 24px;
+        transition: right 0.3s ease;
+        border-left: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--nav-height) 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, var(--accent-dim) 0%, transparent 50%);
+      animation: heroPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes heroPulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 40px var(--accent-glow);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 550px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 30px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-heading);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(0, 180, 216, 0.1);
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: var(--section-padding);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .accent-line {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .fact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s ease;
+    }
+
+    .fact-card:hover {
+      border-color: var(--accent);
+    }
+
+    .fact-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .fact-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    /* ===== EXPERIENCE TIMELINE ===== */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--border));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -36px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent);
+      z-index: 1;
+    }
+
+    .timeline-item:first-child .timeline-dot {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .timeline-company {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .timeline-location {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .timeline-desc {
+      list-style: none;
+      padding: 0;
+    }
+
+    .timeline-desc li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .timeline-desc li::before {
+      content: '\25B8';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tags span {
+      background: var(--accent-dim);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-card-icon {
+      font-size: 1.5rem;
+    }
+
+    .skill-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: var(--accent-dim);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== EDUCATION ===== */
+    .edu-card {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      padding: 32px;
+      border: 1px solid var(--border);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .edu-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .edu-year {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .edu-highlights {
+      list-style: none;
+      padding: 0;
+    }
+
+    .edu-highlights li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .edu-highlights li::before {
+      content: '\2605';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 3px;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      text-align: center;
+      background: var(--bg-secondary);
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .contact-btn-icon {
+      font-size: 1.2rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* ===== REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero-photo {
+        width: 130px;
+        height: 130px;
+      }
+
+      .fact-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 32px;
+      }
+
+      .timeline-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">NDL</a>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <img src="profileLong.jpg" alt="Nguyen Duc Long" class="hero-photo" loading="eager">
+      <h1>Nguyen Duc Long</h1>
+      <p class="hero-subtitle">Solution Architect</p>
+      <p class="hero-tagline">Designing enterprise solutions and driving digital transformation across banking &amp; fintech</p>
+      <div class="hero-buttons">
+        <a href="#experience" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        <a href="#products" class="btn btn-primary">View My Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>About Me</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Solution Architect with over 11 years of experience in the IT industry, specializing in enterprise architecture for banking and fintech organizations. Currently driving architectural decisions and digital transformation initiatives at Techcombank, one of Vietnam's leading commercial banks.</p>
+          <p>Experienced across the full spectrum of architecture domains — application, business, data, and technology architecture. Strong background as a fullstack Java developer, bringing hands-on technical depth to every solution design.</p>
+        </div>
+        <div class="fact-cards">
+          <div class="fact-card reveal reveal-delay-1">
+            <div class="fact-icon">&#128205;</div>
+            <div class="fact-label">Location</div>
+            <div class="fact-value">Hanoi, Vietnam</div>
+          </div>
+          <div class="fact-card reveal reveal-delay-2">
+            <div class="fact-icon">&#9776;</div>
+            <div class="fact-label">Experience</div>
+            <div class="fact-value">11+ Years</div>
+          </div>
+          <div class="fact-card reveal reveal-delay-3">
+            <div class="fact-icon">&#127760;</div>
+            <div class="fact-label">English</div>
+            <div class="fact-value">TOEIC 890</div>
+          </div>
+          <div class="fact-card reveal reveal-delay-4">
+            <div class="fact-icon">&#10084;</div>
+            <div class="fact-label">Volunteer</div>
+            <div class="fact-value">Hope Team, Hanoi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Experience</h2>
+        <p>Career journey through banking, fintech, and enterprise IT</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-company">Techcombank</div>
+            <div class="timeline-role">Solution Architect</div>
+            <div class="timeline-location">Hanoi, Vietnam</div>
+            <ul class="timeline-desc">
+              <li>Design enterprise solutions to fulfill complex business requirements</li>
+              <li>Assess and consult on technical changes across application, business, data, and technology architecture</li>
+              <li>Research emerging technologies and digital transformation trends</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-company">IFIS Singapore</div>
+            <div class="timeline-role">Senior IT Consultant (Remote)</div>
+            <div class="timeline-location">Remote from Hanoi, Vietnam</div>
+            <ul class="timeline-desc">
+              <li>Define Business, Application, and Data Architecture for enterprise systems</li>
+              <li>TradeData Project: market data processing from multiple sources (Refinitiv, banks)</li>
+              <li>Xgen-Swift Adapter: ETL system connecting financial institutions to the SWIFT network</li>
+              <li>Manage CI/CD pipelines using Jenkins and JFrog</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-company">Military Bank (MB)</div>
+            <div class="timeline-role">Solution Architect — Transformation Office</div>
+            <div class="timeline-location">Hanoi, Vietnam</div>
+            <ul class="timeline-desc">
+              <li>Manage architectural standards based on TOGAF 9.1 framework</li>
+              <li>Assess and consult technical changes across all architecture domains</li>
+              <li>Viettel Pay: Backend transformation from monolithic to microservices architecture</li>
+              <li>Evaluate and procure new technology solutions for the bank</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-company">Ascend Tech</div>
+            <div class="timeline-role">Fullstack Java Developer</div>
+            <div class="timeline-location">Hanoi, Vietnam</div>
+            <ul class="timeline-desc">
+              <li>Designed and developed international remittance services from scratch in an agile team</li>
+              <li>Built features for Truemoney wallet application</li>
+              <li>Created automation test suites using Robot Framework</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-company">Viettel Software</div>
+            <div class="timeline-role">Java Developer</div>
+            <div class="timeline-location">Hanoi, Vietnam</div>
+            <ul class="timeline-desc">
+              <li>Developed the Network Configuration Management System (NCMS)</li>
+              <li>Managed configurations of 18,000+ BTS stations across Vietnam</li>
+              <li>Built server monitoring and alarm notification systems</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="products">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Products </h2>
+        <p>Solutions I've built to solve real-world problems</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal reveal-delay-1">
+          <div class="project-icon">&#129302;</div>
+          <h3>AI OPS</h3>
+          <p>An AI-based operations platform that leverages artificial intelligence to automate and optimize IT operations, monitoring, and incident management.</p>
+          <div class="project-tags">
+            <span>AI</span>
+            <span>Python</span>
+            <span>DevOps</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal reveal-delay-2">
+          <div class="project-icon">&#128663;</div>
+          <h3>Car Management System</h3>
+          <p>A comprehensive vehicle fleet management system for tracking, maintenance scheduling, and operational analytics.</p>
+          <div class="project-tags">
+            <span>Java</span>
+            <span>Spring Boot</span>
+            <span>PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal reveal-delay-3">
+          <div class="project-icon">&#9992;</div>
+          <h3>E-Visa Management System</h3>
+          <p>A visa processing and management platform designed for travel companies to streamline e-visa applications and approvals.</p>
+          <div class="project-tags">
+            <span>Java</span>
+            <span>React</span>
+            <span>AWS</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal reveal-delay-4">
+          <div class="project-icon">&#128172;</div>
+          <h3>Customer Service Chatbot</h3>
+          <p>An intelligent chatbot solution that automates customer support interactions, reducing response time and improving customer satisfaction.</p>
+          <div class="project-tags">
+            <span>AI</span>
+            <span>Python</span>
+            <span>NLP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Skills &amp; Technologies</h2>
+        <p>Tools and technologies I work with daily</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">&#9881;</span>
+            <span class="skill-card-title">Backend</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">Spring Framework</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Selenium</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">&#128421;</span>
+            <span class="skill-card-title">Frontend</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">CSS</span>
+            <span class="skill-pill">ReactJS</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">&#9729;</span>
+            <span class="skill-card-title">DevOps</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Jenkins</span>
+            <span class="skill-pill">ArgoCD</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Kubernetes</span>
+            <span class="skill-pill">Terraform</span>
+            <span class="skill-pill">AWS</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-4">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">&#128451;</span>
+            <span class="skill-card-title">Database</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Oracle</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">PostgreSQL</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Education</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="edu-card reveal">
+        <h3>Hanoi University of Technology — Genetic Computer School</h3>
+        <div class="edu-degree">Bachelor's Degree in Computer Science / Information Technology</div>
+        <div class="edu-year">2009 — 2013</div>
+        <ul class="edu-highlights">
+          <li>Second Prize — Interpersonal Skills Contest 2012</li>
+          <li>Final Project Team Leader — scored 98/100</li>
+          <li>Vice Chairman of Vietnamese Students' Association</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Let's Connect</h2>
+        <p>Have a question or want to collaborate? Feel free to reach out.</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="contact-buttons reveal">
+        <a href="mailto:longnd2791@gmail.com" class="contact-btn">
+          <span class="contact-btn-icon">&#9993;</span>
+          longnd2791@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/duclong2791/" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          <span class="contact-btn-icon">in</span>
+          LinkedIn Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2026 Nguyen Duc Long. All rights reserved.
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll with navbar offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        const offset = 80;
+        window.scrollTo({
+          top: target.offsetTop - offset,
+          behavior: 'smooth'
+        });
+        // Close mobile menu if open
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('open');
+      });
+    });
+
+    // Active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 120;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollPos >= top && scrollPos < top + height) {
+          navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href') === '#' + id) {
+              item.classList.add('active');
+            }
+          });
+        }
+      });
+    }
+
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    function updateNavbar() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      updateActiveNav();
+      updateNavbar();
+    }, { passive: true });
+
+    // Mobile menu toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
